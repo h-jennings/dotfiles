@@ -1,4 +1,3 @@
-# Fallback when nothing passes --theme; the zsh `hunk` function and the Herdr keys pass nushu-dark/light by appearance.
 theme = "terminal"
 mode = "split"
 agent_notes = true
