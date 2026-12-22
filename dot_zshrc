@@ -31,3 +31,5 @@ export GH_TOKEN="$(gh auth token 2>/dev/null)"
 
 # opencode
 export PATH="$HOME/.opencode/bin:$PATH"
+
+if command -v wt >/dev/null 2>&1; then eval "$(command wt config shell init zsh)"; fi

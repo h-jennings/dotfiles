@@ -1,0 +1,27 @@
+worktree-path = "{{ repo_path }}/../worktrees/{{ repo }}-{{ branch | sanitize }}"
+
+[projects."github.com/HyperSolutionsInc/hyper-space"]
+step.copy-ignored.include = ["certs/", ".claude/settings.local.json"]
+pre-switch.refresh-base = "{% if not target_worktree_path %}git fetch --quiet origin {{ default_branch }}:{{ default_branch }} || echo 'could not update local {{ default_branch }}, using it as is'{% endif %}"
+
+[[projects."github.com/HyperSolutionsInc/hyper-space".pre-start]]
+copy = "wt step copy-ignored"
+
+[[projects."github.com/HyperSolutionsInc/hyper-space".pre-start]]
+doppler = "doppler setup --project hyper-erp --config local_personal --no-interactive || echo 'Doppler not set up, skipping'"
+
+[[projects."github.com/HyperSolutionsInc/hyper-space".pre-start]]
+install = "pnpm install"
+
+[projects."github.com/HyperSolutionsInc/hyper-space-server"]
+step.copy-ignored.include = ["certs/", ".claude/settings.local.json", "scripts/dev/personas.local.ts"]
+pre-switch.refresh-base = "{% if not target_worktree_path %}git fetch --quiet origin {{ default_branch }}:{{ default_branch }} || echo 'could not update local {{ default_branch }}, using it as is'{% endif %}"
+
+[[projects."github.com/HyperSolutionsInc/hyper-space-server".pre-start]]
+copy = "wt step copy-ignored"
+
+[[projects."github.com/HyperSolutionsInc/hyper-space-server".pre-start]]
+doppler = "doppler setup --project hyper-erp --config local_personal --no-interactive || echo 'Doppler not set up, skipping'"
+
+[[projects."github.com/HyperSolutionsInc/hyper-space-server".pre-start]]
+install = "pnpm install"
